@@ -1,0 +1,402 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --bg: #121212;
+    --surface: #1e1e1e;
+    --border: #333;
+    --text: #fff;
+    --text-secondary: #999;
+    --hover: #2a2a2a;
+    --modal-bg: rgba(0, 0, 0, 0.7);
+}
+
+body.light {
+    --bg: #f5f5f5;
+    --surface: #fff;
+    --border: #ddd;
+    --text: #1a1a1a;
+    --text-secondary: #666;
+    --hover: #eee;
+    --modal-bg: rgba(0, 0, 0, 0.3);
+}
+
+body {
+    font-family: 'Times New Roman', serif;
+    background-color: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    padding: 20px;
+    transition: background-color 0.3s, color 0.3s;
+}
+
+.unselectable {
+    user-select: none;
+    -webkit-user-select: none;
+}
+
+/* Кнопки FAB */
+.fab-buttons {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    z-index: 10;
+}
+
+.fab-btn {
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+    color: var(--text);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background-color 0.2s;
+    line-height: 1;
+}
+
+.settings-fab {
+    padding: 14px;
+}
+
+.settings-fab svg {
+    width: 100%;
+    height: 100%;
+}
+
+.add-fab {
+    font-size: 32px;
+    font-family: 'Times New Roman', serif;
+}
+
+.fab-btn:hover {
+    background-color: var(--hover);
+}
+
+.fab-btn:active {
+    background-color: var(--border);
+}
+
+/* Панель настроек */
+.settings-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: var(--modal-bg);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 25;
+    backdrop-filter: blur(3px);
+}
+
+.settings-overlay.open {
+    display: flex;
+}
+
+.settings-panel {
+    background-color: var(--surface);
+    border-radius: 16px;
+    padding: 30px;
+    width: 90%;
+    max-width: 380px;
+    border: 1px solid var(--border);
+}
+
+.settings-panel h3 {
+    margin-bottom: 25px;
+    font-weight: 400;
+    font-size: 22px;
+    text-align: center;
+}
+
+.setting-item {
+    margin-bottom: 18px;
+}
+
+.setting-item label {
+    display: block;
+    margin-bottom: 8px;
+    font-size: 14px;
+    opacity: 0.8;
+}
+
+.setting-item input[type="number"],
+.setting-item select {
+    width: 100%;
+    padding: 12px;
+    background-color: var(--bg);
+    border: 1px solid var(--border);
+    color: var(--text);
+    border-radius: 10px;
+    font-size: 16px;
+    font-family: 'Times New Roman', serif;
+}
+
+.setting-item select {
+    appearance: none;
+    cursor: pointer;
+}
+
+.setting-item select option {
+    background-color: var(--surface);
+    color: var(--text);
+}
+
+.setting-item input[type="checkbox"] {
+    width: 20px;
+    height: 20px;
+    margin-left: 10px;
+    cursor: pointer;
+    accent-color: #a855f7;
+}
+
+.btn-close {
+    width: 100%;
+    padding: 12px;
+    margin-top: 10px;
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+    color: var(--text);
+    border-radius: 10px;
+    font-size: 16px;
+    cursor: pointer;
+    font-family: 'Times New Roman', serif;
+    transition: background-color 0.2s;
+}
+
+.btn-close:hover {
+    background-color: var(--hover);
+}
+
+/* Модальное окно */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: var(--modal-bg);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 20;
+    backdrop-filter: blur(3px);
+}
+
+.modal-overlay.open {
+    display: flex;
+}
+
+.modal {
+    background-color: var(--surface);
+    border-radius: 16px;
+    padding: 30px;
+    width: 90%;
+    max-width: 400px;
+    border: 1px solid var(--border);
+}
+
+.modal h3 {
+    margin-bottom: 25px;
+    font-weight: 400;
+    font-size: 22px;
+    text-align: center;
+}
+
+.form-group {
+    margin-bottom: 18px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-size: 14px;
+    opacity: 0.8;
+}
+
+.form-group input[type="text"],
+.form-group select {
+    width: 100%;
+    padding: 12px;
+    background-color: var(--bg);
+    border: 1px solid var(--border);
+    color: var(--text);
+    border-radius: 10px;
+    font-size: 16px;
+    font-family: 'Times New Roman', serif;
+}
+
+.form-group select {
+    appearance: none;
+    cursor: pointer;
+}
+
+.form-group select option {
+    background-color: var(--surface);
+}
+
+.time-inputs {
+    display: flex;
+    gap: 15px;
+}
+
+.time-inputs .form-group {
+    flex: 1;
+}
+
+.modal-buttons {
+    display: flex;
+    gap: 10px;
+    margin-top: 25px;
+}
+
+.btn-cancel, .btn-save, .btn-delete {
+    padding: 12px 20px;
+    border-radius: 10px;
+    font-size: 16px;
+    cursor: pointer;
+    font-family: 'Times New Roman', serif;
+    transition: all 0.2s;
+}
+
+.btn-cancel {
+    background-color: var(--bg);
+    color: var(--text);
+    border: 1px solid var(--border);
+    flex: 1;
+}
+
+.btn-save {
+    background-color: var(--bg);
+    color: var(--text);
+    border: 1px solid #a855f7;
+    flex: 2;
+}
+
+.btn-delete {
+    background-color: transparent;
+    color: #ef4444;
+    border: 1px solid #ef4444;
+    flex: 1;
+}
+
+.btn-cancel:hover, .btn-save:hover {
+    background-color: var(--hover);
+}
+
+.btn-delete:hover {
+    background-color: rgba(239, 68, 68, 0.1);
+}
+
+/* Основной контент */
+.container {
+    max-width: 600px;
+    margin: 0 auto;
+    padding-top: 30px;
+    padding-bottom: 120px;
+}
+
+.title {
+    font-size: 28px;
+    font-weight: 400;
+    margin-bottom: 10px;
+    text-align: center;
+}
+
+.current-time {
+    text-align: center;
+    font-size: 18px;
+    opacity: 0.6;
+    margin-bottom: 30px;
+}
+
+/* Список задач */
+.task-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.task-item {
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 18px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: all 0.3s ease;
+    cursor: pointer;
+}
+
+.task-item:hover {
+    background-color: var(--hover);
+}
+
+.task-item.active {
+    border-color: var(--active-color, #a855f7);
+}
+
+body.light .task-item.active {
+    background-color: rgba(168, 85, 247, 0.05);
+}
+
+.task-info {
+    flex: 1;
+}
+
+.task-name {
+    font-size: 20px;
+    margin-bottom: 5px;
+}
+
+.task-time {
+    font-size: 14px;
+    opacity: 0.6;
+}
+
+.task-duration {
+    font-size: 22px;
+    font-weight: 400;
+    opacity: 0.8;
+    white-space: nowrap;
+    margin-left: 15px;
+}
+
+/* Пустое состояние */
+.empty-state {
+    text-align: center;
+    padding: 60px 20px;
+    opacity: 0.4;
+    font-size: 18px;
+    display: none;
+}
+
+.empty-state.show {
+    display: block;
+}
+
+@media (max-width: 600px) {
+    .fab-buttons { bottom: 20px; right: 20px; gap: 10px; }
+    .fab-btn { width: 50px; height: 50px; }
+    .settings-fab { padding: 12px; }
+    .add-fab { font-size: 28px; }
+    .modal { padding: 20px; width: 95%; }
+    .settings-panel { padding: 20px; width: 95%; }
+    .task-name { font-size: 18px; }
+    .task-duration { font-size: 18px; }
+    .title { font-size: 24px; }
+    .time-inputs { flex-direction: column; gap: 0; }
+}
